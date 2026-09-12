@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# 原始与中间数据
+*.csv
+*.db
+*.npy
+*.pptx
+*.docx
+*.pdf
