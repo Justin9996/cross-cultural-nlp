@@ -2,8 +2,8 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 
-# 原始与中间数据
-*.csv
+# 原始评论数据（体积大，不纳入；仅排除 数据/ 根下的原始 CSV）
+数据/*.csv
 *.db
 *.npy
 *.pptx

@@ -1,0 +1,3 @@
+﻿platform,n_reviews,rating_mean,rating_std,sentiment_mean,pos_rate,neg_rate,complaint_rate,avg_len,topic_diversity,outlier_rate
+JD,200,4.96,0.27999999999999997,0.492329830667004,0.94,0.03,0.2,63.195,0.9716978318127164,0.21
+Amazon,200,4.8,0.39999999999999997,0.14797958750277757,0.6,0.2,0.9,550.2,0.9850568223184782,0.2
