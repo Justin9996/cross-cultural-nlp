@@ -66,4 +66,3 @@ python 数据/step6_visualization.py
 - `数据/eval_outputs_entropy/` — 熵权法与 TOPSIS 评价结果
 - `数据/hofstede_outputs/` — 文化维度分析结果
 - `数据/step6_outputs/` — 可视化看板与策略报告
-- `结题/` — 结题报告与答辩讲稿
