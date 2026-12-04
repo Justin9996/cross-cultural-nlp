@@ -47,22 +47,3 @@
 
 （注：样本量为课程演示规模，结论用于方法演示而非商业决策。）
 
-## 如何运行
-
-```bash
-pip install pandas numpy matplotlib bertopic sentence-transformers scikit-learn
-python 数据/jd_reviews.py        # 抓取京东评论
-python 数据/amazon_review.py     # 抓取 Amazon 评论
-python 数据/processed_jd_data.py
-python 数据/run_bertopic_multilingual_compare.py
-python 数据/hofstede_analysis.py
-python 数据/step6_visualization.py
-```
-
-> 注：原始评论数据（`*.csv`）体积较大，未纳入仓库。脚本保留完整可复现逻辑。
-
-## 数据目录说明
-
-- `数据/eval_outputs_entropy/` — 熵权法与 TOPSIS 评价结果
-- `数据/hofstede_outputs/` — 文化维度分析结果
-- `数据/step6_outputs/` — 可视化看板与策略报告
