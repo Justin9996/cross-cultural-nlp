@@ -47,3 +47,35 @@
 
 （注：样本量为课程演示规模，结论用于方法演示而非商业决策。）
 
+## 如何运行
+
+运行环境：Python 3.10+。主要依赖 `pandas`、`numpy`、`matplotlib`、`jieba`、`bertopic`、`sentence-transformers`；爬虫脚本还需要 `DrissionPage` 和本机 Edge。
+
+所有脚本都在 `数据/` 目录下，以该目录为工作目录读写 CSV 和输出。仓库只保留了脚本与输出结果（图表、CSV、报告），**原始评论 CSV 没有随仓库提供**，需要自己采集，或放入同名文件。
+
+在 `数据/` 目录下按管线顺序运行（PowerShell）：
+
+```powershell
+# 1. 采集原始评论（脚本内的 BROWSER_PATH / PROFILE_PATH 是本机路径，改成自己的）
+python jd_reviews.py
+python amazon_review.py
+
+# 2. 清洗，产出 processed_jd_comments.csv / processed_amazon_comments.csv
+python processed_jd_data.py
+python processed_amazon_data.py
+
+# 3. 可选：把 Amazon 评论翻成中文，做跨语言对比
+python translate_amazon_to_zh.py --in_csv processed_amazon_comments.csv --out_csv amazon_translated_zh.csv
+
+# 4. 主题建模（两个平台各跑一次；多语言嵌入对比是可选实验）
+python run_bertopic_single.py --in_csv processed_jd_comments.csv --outdir outputs_jd_bertopic --platform jd
+python run_bertopic_single.py --in_csv processed_amazon_comments.csv --outdir outputs_amz_bertopic --platform amazon
+python run_bertopic_multilingual_compare.py
+
+# 5. 文化维度、熵权 + TOPSIS、可视化
+python hofstede_analysis.py
+python platform_eval.py
+python step6_visualization.py
+```
+
+若干脚本的输入文件名写在文件顶部的配置区（例如 `processed_jd_data.py` 的 `IN_CSV`），用之前改成自己的原始数据文件名；其余脚本按默认路径读取 `数据/` 下的 CSV，可先用 `--help` 查看各脚本支持的参数。结果目录 `eval_outputs_entropy/`、`hofstede_outputs/`、`step6_outputs/` 已随仓库提交，可直接查看。
