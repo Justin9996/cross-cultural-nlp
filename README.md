@@ -51,8 +51,6 @@
 
 运行环境：Python 3.10+。主要依赖 `pandas`、`numpy`、`matplotlib`、`jieba`、`bertopic`、`sentence-transformers`；爬虫脚本还需要 `DrissionPage` 和本机 Edge。
 
-所有脚本都在 `数据/` 目录下，以该目录为工作目录读写 CSV 和输出。仓库只保留了脚本与输出结果（图表、CSV、报告），**原始评论 CSV 没有随仓库提供**，需要自己采集，或放入同名文件。
-
 在 `数据/` 目录下按管线顺序运行（PowerShell）：
 
 ```powershell
